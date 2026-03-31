@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Links</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="admin-wrap">
+
+    <!-- Login screen -->
+    <div id="login-screen">
+      <div class="admin-header">
+        <h1>Admin</h1>
+        <p>Enter your code to continue.</p>
+      </div>
+      <div class="glass panel">
+        <h2>Sign in</h2>
+        <div class="form-group">
+          <label for="passcode">Admin code</label>
+          <input type="password" id="passcode" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" id="login-btn">Continue</button>
+      </div>
+    </div>
+
+    <!-- Admin panel -->
+    <div id="admin-panel" style="display:none">
+      <div class="admin-nav">
+        <h1>Admin</h1>
+        <a href="index.html">← View site</a>
+      </div>
+
+      <!-- Add form -->
+      <div class="glass panel">
+        <h2>Add a new link</h2>
+        <div class="form-group">
+          <label for="link-name">Name</label>
+          <input type="text" id="link-name" placeholder="My App" />
+        </div>
+        <div class="form-group">
+          <label for="link-url">URL</label>
+          <input type="url" id="link-url" placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label for="link-desc">Description</label>
+          <input type="text" id="link-desc" placeholder="A short one-line description" />
+        </div>
+        <button class="btn btn-primary" id="add-btn">Add link</button>
+      </div>
+
+      <!-- Existing links -->
+      <div class="admin-list">
+        <div class="admin-list-header">
+          <h2>Existing links</h2>
+          <span class="count-badge" id="count">0</span>
+        </div>
+        <div id="admin-links"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
